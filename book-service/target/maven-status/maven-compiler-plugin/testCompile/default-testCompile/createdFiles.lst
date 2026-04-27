@@ -1,0 +1,3 @@
+com\lms\book\service\BorrowInventoryServiceIdempotencyTest.class
+com\lms\book\config\FeignForwardingConfigTest.class
+com\lms\book\service\BookServiceReservationSummaryTest.class

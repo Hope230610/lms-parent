@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lms.borrow.mapper.FineMapper">
+
+    <resultMap id="BaseResultMap" type="com.lms.borrow.entity.Fine">
+        <id column="fine_id" property="fineId"/>
+        <result column="user_id" property="userId"/>
+        <result column="borrow_record_id" property="borrowRecordId"/>
+        <result column="amount" property="amount"/>
+        <result column="reason" property="reason"/>
+        <result column="status" property="status"/>
+        <result column="creation_date" property="creationDate"/>
+        <result column="payment_date" property="paymentDate"/>
+        <result column="book_name" property="bookName"/>
+        <result column="username" property="username"/>
+    </resultMap>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT f.*,
+               b.title AS book_name,
+               u.username AS username
+        FROM fine f
+        LEFT JOIN borrow_record br ON f.borrow_record_id = br.borrow_record_id
+        LEFT JOIN book b ON br.book_id = b.book_id
+        LEFT JOIN users u ON f.user_id = u.user_id
+        WHERE f.user_id = #{userId}
+        ORDER BY f.creation_date DESC, f.fine_id DESC
+    </select>
+
+    <select id="selectAllFines" resultMap="BaseResultMap">
+        SELECT f.*,
+               b.title AS book_name,
+               u.username AS username
+        FROM fine f
+        LEFT JOIN borrow_record br ON f.borrow_record_id = br.borrow_record_id
+        LEFT JOIN book b ON br.book_id = b.book_id
+        LEFT JOIN users u ON f.user_id = u.user_id
+        ORDER BY f.creation_date DESC, f.fine_id DESC
+    </select>
+
+</mapper>

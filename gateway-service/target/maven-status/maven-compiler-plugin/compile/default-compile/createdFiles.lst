@@ -1,0 +1,4 @@
+com\lms\gateway\filter\RequestIdFilter.class
+com\lms\gateway\filter\JwtAuthenticationFilter.class
+com\lms\gateway\config\JwtProperties.class
+com\lms\gateway\GatewayApplication.class

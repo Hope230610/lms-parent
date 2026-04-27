@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lms.book.mapper.BookMapper">
+
+    <resultMap id="BaseResultMap" type="com.lms.book.entity.Book">
+        <id column="book_id" property="bookId"/>
+        <result column="title" property="title"/>
+        <result column="author" property="author"/>
+        <result column="isbn" property="isbn"/>
+        <result column="category_id" property="categoryId"/>
+        <result column="joined_category_name" property="categoryName"/>
+        <result column="publisher" property="publisher"/>
+        <result column="publication_date" property="publicationDate"/>
+        <result column="stock" property="stock"/>
+        <result column="description" property="description"/>
+        <result column="cover" property="cover"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="deleted" property="deleted"/>
+    </resultMap>
+
+    <select id="selectByCondition" resultMap="BaseResultMap">
+        SELECT book.book_id, book.title, book.author, book.isbn, book.category_id, category.category_name AS joined_category_name, book.publisher, book.publication_date, book.stock, book.description, book.quantity, book.cover, book.create_time, book.update_time, book.deleted
+        FROM book
+        LEFT JOIN category ON book.category_id = category.category_id
+        <where>
+            AND (book.deleted = 0 OR book.deleted IS NULL)
+            <if test="keyword != null and keyword != ''">
+                AND (book.title LIKE CONCAT('%', #{keyword}, '%')
+                    OR book.author LIKE CONCAT('%', #{keyword}, '%')
+                    OR book.isbn LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="categoryId != null">
+                AND book.category_id = #{categoryId}
+            </if>
+        </where>
+        ORDER BY book.create_time DESC
+    </select>
+
+    <select id="selectBooks" resultMap="BaseResultMap">
+        SELECT book.book_id, book.title, book.author, book.isbn, book.category_id, category.category_name AS joined_category_name, book.publisher, book.publication_date, book.stock, book.description, book.quantity, book.cover, book.create_time, book.update_time, book.deleted
+        FROM book
+        LEFT JOIN category ON book.category_id = category.category_id
+        <where>
+            AND (book.deleted = 0 OR book.deleted IS NULL)
+            <if test="keyword != null and keyword != ''">
+                AND (book.title LIKE CONCAT('%', #{keyword}, '%')
+                    OR book.author LIKE CONCAT('%', #{keyword}, '%')
+                    OR book.isbn LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY book.create_time DESC
+    </select>
+
+    <select id="selectAllBooks" resultMap="BaseResultMap">
+        SELECT book.book_id, book.title, book.author, book.isbn, book.category_id, category.category_name AS joined_category_name, book.publisher, book.publication_date, book.stock, book.description, book.quantity, book.cover, book.create_time, book.update_time, book.deleted
+        FROM book
+        LEFT JOIN category ON book.category_id = category.category_id
+        WHERE (book.deleted = 0 OR book.deleted IS NULL)
+        ORDER BY book.create_time DESC
+    </select>
+
+    <select id="selectBookById" resultMap="BaseResultMap">
+        SELECT book.book_id, book.title, book.author, book.isbn, book.category_id, category.category_name AS joined_category_name, book.publisher, book.publication_date, book.stock, book.description, book.quantity, book.cover, book.create_time, book.update_time, book.deleted
+        FROM book
+        LEFT JOIN category ON book.category_id = category.category_id
+        WHERE book.book_id = #{id}
+          AND (book.deleted = 0 OR book.deleted IS NULL)
+    </select>
+
+    <select id="selectBookByIsbn" resultMap="BaseResultMap">
+        SELECT book.book_id, book.title, book.author, book.isbn, book.category_id, category.category_name AS joined_category_name, book.publisher, book.publication_date, book.stock, book.description, book.quantity, book.cover, book.create_time, book.update_time, book.deleted
+        FROM book
+        LEFT JOIN category ON book.category_id = category.category_id
+        WHERE book.isbn = #{isbn}
+        LIMIT 1
+    </select>
+
+    <insert id="insertBook" parameterType="com.lms.book.entity.Book" useGeneratedKeys="true" keyProperty="bookId">
+        INSERT INTO book (title, author, isbn, category_id, publisher, publication_date, stock, description, cover, create_time, update_time, deleted)
+        VALUES (#{title}, #{author}, #{isbn}, #{categoryId}, #{publisher}, #{publicationDate}, #{stock}, #{description}, #{cover}, #{createTime}, #{updateTime}, #{deleted})
+    </insert>
+
+    <update id="updateBook" parameterType="com.lms.book.entity.Book">
+        UPDATE book
+        <set>
+            <if test="title != null">title = #{title},</if>
+            <if test="author != null">author = #{author},</if>
+            <if test="categoryId != null">category_id = #{categoryId},</if>
+            <if test="publisher != null">publisher = #{publisher},</if>
+            <if test="publicationDate != null">publication_date = #{publicationDate},</if>
+            <if test="stock != null">stock = #{stock},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="cover != null">cover = #{cover},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="deleted != null">deleted = #{deleted},</if>
+        </set>
+        WHERE book_id = #{bookId}
+    </update>
+
+    <update id="softDeleteById">
+        UPDATE book SET deleted = 1, update_time = NOW() WHERE book_id = #{id}
+    </update>
+
+    <select id="getCollectedBooks" resultMap="BaseResultMap">
+        SELECT book.book_id, book.title, book.author, book.isbn, book.category_id, category.category_name AS joined_category_name, book.publisher, book.publication_date, book.stock, book.description, book.quantity, book.cover, book.create_time, book.update_time, book.deleted
+        FROM book
+        JOIN book_collection bc ON book.book_id = bc.book_id
+        LEFT JOIN category ON book.category_id = category.category_id
+        WHERE bc.user_id = #{userId}
+          AND (book.deleted = 0 OR book.deleted IS NULL)
+        ORDER BY bc.create_time DESC
+    </select>
+
+    <select id="selectLowStockBooks" resultMap="BaseResultMap">
+        SELECT book.book_id, book.title, book.author, book.isbn, book.category_id, category.category_name AS joined_category_name, book.publisher, book.publication_date, book.stock, book.description, book.quantity, book.cover, book.create_time, book.update_time, book.deleted
+        FROM book
+        LEFT JOIN category ON book.category_id = category.category_id
+        WHERE book.stock <![CDATA[ < ]]> #{threshold}
+          AND (book.deleted = 0 OR book.deleted IS NULL)
+        ORDER BY book.stock ASC, book.create_time DESC
+    </select>
+
+    <select id="selectAvailableBooks" resultMap="BaseResultMap">
+        SELECT book.book_id, book.title, book.author, book.isbn, book.category_id, category.category_name AS joined_category_name, book.publisher, book.publication_date, book.stock, book.description, book.quantity, book.cover, book.create_time, book.update_time, book.deleted
+        FROM book
+        LEFT JOIN category ON book.category_id = category.category_id
+        WHERE book.stock > 0
+          AND (book.deleted = 0 OR book.deleted IS NULL)
+        ORDER BY book.create_time DESC
+    </select>
+
+    <update id="updateStock">
+        UPDATE book
+        SET stock = stock + #{delta},
+            update_time = NOW()
+        WHERE book_id = #{bookId}
+          AND (deleted = 0 OR deleted IS NULL)
+          AND stock + #{delta} >= 0
+    </update>
+
+</mapper>

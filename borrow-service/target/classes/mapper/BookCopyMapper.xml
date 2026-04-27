@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lms.borrow.mapper.BookCopyMapper">
+
+    <resultMap id="BaseResultMap" type="com.lms.borrow.entity.BookCopy">
+        <id column="copy_id" property="copyId"/>
+        <result column="book_id" property="bookId"/>
+        <result column="location" property="location"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <select id="selectFirstByBookIdAndStatus" resultMap="BaseResultMap">
+        SELECT *
+        FROM book_copy
+        WHERE book_id = #{bookId}
+          AND status = #{status}
+        ORDER BY copy_id ASC
+        LIMIT 1
+    </select>
+
+    <update id="updateStatusIfMatch">
+        UPDATE book_copy
+        SET status = #{newStatus},
+            update_time = NOW()
+        WHERE copy_id = #{copyId}
+          AND status = #{expectedStatus}
+    </update>
+
+</mapper>

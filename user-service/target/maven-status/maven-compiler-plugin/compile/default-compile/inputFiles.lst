@@ -1,0 +1,13 @@
+C:\workspace\code\lms-vue-user\lms-parent\user-service\src\main\java\com\lms\user\config\SecurityConfig.java
+C:\workspace\code\lms-vue-user\lms-parent\user-service\src\main\java\com\lms\user\controller\AdminController.java
+C:\workspace\code\lms-vue-user\lms-parent\user-service\src\main\java\com\lms\user\controller\InternalUserController.java
+C:\workspace\code\lms-vue-user\lms-parent\user-service\src\main\java\com\lms\user\controller\LegacyUserCompatibilityController.java
+C:\workspace\code\lms-vue-user\lms-parent\user-service\src\main\java\com\lms\user\controller\UserController.java
+C:\workspace\code\lms-vue-user\lms-parent\user-service\src\main\java\com\lms\user\dto\LegacyModifyStatusRequest.java
+C:\workspace\code\lms-vue-user\lms-parent\user-service\src\main\java\com\lms\user\dto\UpdateUserRequest.java
+C:\workspace\code\lms-vue-user\lms-parent\user-service\src\main\java\com\lms\user\entity\Users.java
+C:\workspace\code\lms-vue-user\lms-parent\user-service\src\main\java\com\lms\user\mapper\UsersMapper.java
+C:\workspace\code\lms-vue-user\lms-parent\user-service\src\main\java\com\lms\user\security\JwtAuthenticationFilter.java
+C:\workspace\code\lms-vue-user\lms-parent\user-service\src\main\java\com\lms\user\service\impl\UserServiceImpl.java
+C:\workspace\code\lms-vue-user\lms-parent\user-service\src\main\java\com\lms\user\service\UserService.java
+C:\workspace\code\lms-vue-user\lms-parent\user-service\src\main\java\com\lms\user\UserApplication.java

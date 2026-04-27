@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lms.book.mapper.InventoryCommandRecordMapper">
+
+    <resultMap id="InventoryCommandRecordResultMap" type="com.lms.book.entity.InventoryCommandRecord">
+        <id column="inventory_command_id" property="inventoryCommandId"/>
+        <result column="operation_id" property="operationId"/>
+        <result column="reference_operation_id" property="referenceOperationId"/>
+        <result column="command_type" property="commandType"/>
+        <result column="source_service" property="sourceService"/>
+        <result column="initiator_type" property="initiatorType"/>
+        <result column="initiator_id" property="initiatorId"/>
+        <result column="book_id" property="bookId"/>
+        <result column="copy_id" property="copyId"/>
+        <result column="reason" property="reason"/>
+        <result column="occurred_at" property="occurredAt"/>
+        <result column="status" property="status"/>
+        <result column="previous_status" property="previousStatus"/>
+        <result column="current_status" property="currentStatus"/>
+        <result column="stock" property="stock"/>
+        <result column="error_message" property="errorMessage"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.lms.book.entity.InventoryCommandRecord" useGeneratedKeys="true" keyProperty="inventoryCommandId" keyColumn="inventory_command_id">
+        INSERT INTO inventory_command_record (
+            operation_id,
+            reference_operation_id,
+            command_type,
+            source_service,
+            initiator_type,
+            initiator_id,
+            book_id,
+            copy_id,
+            reason,
+            occurred_at,
+            status,
+            previous_status,
+            current_status,
+            stock,
+            error_message,
+            create_time,
+            update_time
+        ) VALUES (
+            #{operationId},
+            #{referenceOperationId},
+            #{commandType},
+            #{sourceService},
+            #{initiatorType},
+            #{initiatorId},
+            #{bookId},
+            #{copyId},
+            #{reason},
+            #{occurredAt},
+            #{status},
+            #{previousStatus},
+            #{currentStatus},
+            #{stock},
+            #{errorMessage},
+            #{createTime},
+            #{updateTime}
+        )
+    </insert>
+
+    <select id="selectByOperationId" resultMap="InventoryCommandRecordResultMap">
+        SELECT *
+        FROM inventory_command_record
+        WHERE operation_id = #{operationId}
+        LIMIT 1
+    </select>
+
+    <update id="updateCompleted" parameterType="com.lms.book.entity.InventoryCommandRecord">
+        UPDATE inventory_command_record
+        SET copy_id = #{copyId},
+            status = #{status},
+            previous_status = #{previousStatus},
+            current_status = #{currentStatus},
+            stock = #{stock},
+            error_message = #{errorMessage},
+            update_time = #{updateTime}
+        WHERE operation_id = #{operationId}
+    </update>
+
+</mapper>

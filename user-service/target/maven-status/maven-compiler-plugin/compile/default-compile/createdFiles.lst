@@ -1,0 +1,13 @@
+com\lms\user\UserApplication.class
+com\lms\user\controller\InternalUserController.class
+com\lms\user\config\SecurityConfig.class
+com\lms\user\dto\UpdateUserRequest.class
+com\lms\user\mapper\UsersMapper.class
+com\lms\user\controller\LegacyUserCompatibilityController.class
+com\lms\user\controller\UserController.class
+com\lms\user\entity\Users.class
+com\lms\user\service\impl\UserServiceImpl.class
+com\lms\user\controller\AdminController.class
+com\lms\user\security\JwtAuthenticationFilter.class
+com\lms\user\dto\LegacyModifyStatusRequest.class
+com\lms\user\service\UserService.class

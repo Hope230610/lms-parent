@@ -1,0 +1,2 @@
+com.lms.common.autoconfigure.CommonAutoConfiguration
+com.lms.common.autoconfigure.ServletAutoConfiguration

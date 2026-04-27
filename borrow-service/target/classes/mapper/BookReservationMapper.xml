@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lms.borrow.mapper.BookReservationMapper">
+
+    <resultMap id="BaseResultMap" type="com.lms.borrow.entity.BookReservation">
+        <id column="book_reservation_id" property="bookReservationId"/>
+        <result column="user_id" property="userId"/>
+        <result column="book_id" property="bookId"/>
+        <result column="copy_id" property="copyId"/>
+        <result column="status" property="status"/>
+        <result column="reservation_date" property="reservationDate"/>
+        <result column="ready_date" property="readyDate"/>
+        <result column="expiry_date" property="expiryDate"/>
+        <result column="cancel_date" property="cancelDate"/>
+        <result column="complete_date" property="completeDate"/>
+    </resultMap>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT * FROM book_reservation
+        WHERE user_id = #{userId}
+        ORDER BY reservation_date DESC
+    </select>
+
+    <select id="selectActiveByBookId" resultMap="BaseResultMap">
+        SELECT * FROM book_reservation
+        WHERE book_id = #{bookId}
+        AND status IN ('PENDING', 'NOTIFIED', 'READY')
+        ORDER BY reservation_date ASC
+    </select>
+
+    <select id="selectReadyReservationByUserAndBook" resultMap="BaseResultMap">
+        SELECT * FROM book_reservation
+        WHERE user_id = #{userId}
+          AND book_id = #{bookId}
+          AND status IN ('NOTIFIED', 'READY')
+        ORDER BY
+          CASE WHEN ready_date IS NULL THEN 1 ELSE 0 END,
+          ready_date ASC,
+          reservation_date ASC
+        LIMIT 1
+    </select>
+
+    <select id="selectFirstPendingByBookId" resultMap="BaseResultMap">
+        SELECT * FROM book_reservation
+        WHERE book_id = #{bookId}
+          AND status = 'PENDING'
+        ORDER BY reservation_date ASC
+        LIMIT 1
+    </select>
+
+    <select id="selectReadyToExpire" resultMap="BaseResultMap">
+        SELECT * FROM book_reservation
+        WHERE status = 'READY'
+          AND expiry_date IS NOT NULL
+          AND expiry_date &lt;= #{now}
+        ORDER BY expiry_date ASC, reservation_date ASC
+    </select>
+
+    <select id="selectBookIdsWithPendingReservations" resultType="long">
+        SELECT DISTINCT book_id
+        FROM book_reservation
+        WHERE status = 'PENDING'
+        ORDER BY book_id ASC
+    </select>
+
+    <select id="selectActiveReservationSummaries" resultType="com.lms.common.dto.reservation.ReservationQueueSummaryDTO">
+        SELECT book_id AS bookId,
+               COUNT(*) AS activeReservationCount
+        FROM book_reservation
+        WHERE book_id IN
+        <foreach collection="bookIds" item="bookId" open="(" separator="," close=")">
+            #{bookId}
+        </foreach>
+          AND status IN ('PENDING', 'NOTIFIED', 'READY')
+        GROUP BY book_id
+        ORDER BY book_id ASC
+    </select>
+
+    <update id="promoteToReady">
+        UPDATE book_reservation
+        SET status = 'READY',
+            copy_id = #{copyId},
+            ready_date = #{readyDate},
+            expiry_date = #{expiryDate}
+        WHERE book_reservation_id = #{reservationId}
+          AND status = 'PENDING'
+    </update>
+
+    <update id="markCompleted">
+        UPDATE book_reservation
+        SET status = 'COMPLETED',
+            complete_date = #{completeDate}
+        WHERE book_reservation_id = #{reservationId}
+          AND status IN ('NOTIFIED', 'READY')
+    </update>
+
+    <update id="markCancelled">
+        UPDATE book_reservation
+        SET status = 'CANCELLED',
+            cancel_date = #{cancelDate}
+        WHERE book_reservation_id = #{reservationId}
+          AND status IN ('PENDING', 'NOTIFIED', 'READY')
+    </update>
+
+    <update id="markExpired">
+        UPDATE book_reservation
+        SET status = 'EXPIRED'
+        WHERE book_reservation_id = #{reservationId}
+          AND status = 'READY'
+    </update>
+
+</mapper>

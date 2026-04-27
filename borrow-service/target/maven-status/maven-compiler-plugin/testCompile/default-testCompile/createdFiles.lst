@@ -1,0 +1,8 @@
+com\lms\borrow\controller\InternalReservationControllerTest$MethodSecurityConfig.class
+com\lms\borrow\config\FeignForwardingConfigTest.class
+com\lms\borrow\controller\BorrowControllerCompatibilityTest$TestApplication.class
+com\lms\borrow\service\BorrowServiceInventorySyncTest.class
+com\lms\borrow\controller\BorrowControllerCompatibilityTest.class
+com\lms\borrow\controller\BorrowControllerCompatibilityTest$MethodSecurityConfig.class
+com\lms\borrow\controller\InternalReservationControllerTest$TestApplication.class
+com\lms\borrow\controller\InternalReservationControllerTest.class

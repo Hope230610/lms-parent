@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lms.borrow.mapper.BorrowRecordMapper">
+
+    <resultMap id="BaseResultMap" type="com.lms.borrow.entity.BorrowRecord">
+        <id column="borrow_record_id" property="borrowRecordId"/>
+        <result column="user_id" property="userId"/>
+        <result column="book_id" property="bookId"/>
+        <result column="copy_id" property="copyId"/>
+        <result column="username" property="username"/>
+        <result column="book_title" property="bookTitle"/>
+        <result column="wait_hours" property="waitHours"/>
+        <result column="borrow_date" property="borrowDate"/>
+        <result column="return_date" property="returnDate"/>
+        <result column="actual_return_date" property="actualReturnDate"/>
+        <result column="status" property="status"/>
+        <result column="apply_status" property="applyStatus"/>
+        <result column="fine_amount" property="fineAmount"/>
+        <result column="renew_apply_days" property="renewApplyDays"/>
+        <result column="renew_apply_status" property="renewApplyStatus"/>
+        <result column="renew_count" property="renewCount"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT br.*, b.title AS book_title
+        FROM borrow_record br
+        LEFT JOIN book b ON br.book_id = b.book_id
+        WHERE br.user_id = #{userId}
+        ORDER BY br.create_time DESC, br.borrow_record_id DESC
+    </select>
+
+    <select id="selectPendingBorrowApplies" resultMap="BaseResultMap">
+        SELECT br.*,
+               u.username AS username,
+               b.title AS book_title,
+               TIMESTAMPDIFF(HOUR, br.create_time, NOW()) AS wait_hours
+        FROM borrow_record br
+        LEFT JOIN users u ON br.user_id = u.user_id
+        LEFT JOIN book b ON br.book_id = b.book_id
+        WHERE br.apply_status = 0
+        ORDER BY br.create_time DESC, br.borrow_record_id DESC
+    </select>
+
+    <select id="selectPendingRenewApplies" resultMap="BaseResultMap">
+        SELECT br.*,
+               u.username AS username,
+               b.title AS book_title
+        FROM borrow_record br
+        LEFT JOIN users u ON br.user_id = u.user_id
+        LEFT JOIN book b ON br.book_id = b.book_id
+        WHERE br.renew_apply_status = 0
+        ORDER BY br.update_time DESC, br.borrow_record_id DESC
+    </select>
+
+    <select id="selectOutstandingByUserId" resultMap="BaseResultMap">
+        SELECT *
+        FROM borrow_record
+        WHERE user_id = #{userId}
+          AND actual_return_date IS NULL
+          AND (
+                status IN (0, 9)
+                OR (apply_status = 0)
+              )
+        ORDER BY create_time DESC, borrow_record_id DESC
+    </select>
+
+    <select id="countActiveBorrowByUserAndBook" resultType="int">
+        SELECT COUNT(1)
+        FROM borrow_record
+        WHERE user_id = #{userId}
+          AND book_id = #{bookId}
+          AND actual_return_date IS NULL
+          AND (
+                (apply_status IN (0, 1) AND status IN (0, 9))
+                OR renew_apply_status = 0
+              )
+    </select>
+
+    <select id="selectOverdueRecords" resultMap="BaseResultMap">
+        SELECT br.*, b.title AS book_title
+        FROM borrow_record br
+        LEFT JOIN book b ON br.book_id = b.book_id
+        WHERE br.status = 0
+          AND br.apply_status = 1
+          AND br.actual_return_date IS NULL
+          AND br.return_date &lt; #{today}
+        ORDER BY br.return_date ASC, br.borrow_record_id ASC
+    </select>
+
+    <select id="selectUserFineRecords" resultMap="BaseResultMap">
+        SELECT br.*, b.title AS book_title
+        FROM borrow_record br
+        LEFT JOIN book b ON br.book_id = b.book_id
+        WHERE br.user_id = #{userId}
+          AND br.fine_amount IS NOT NULL
+          AND br.fine_amount &gt; 0
+        ORDER BY br.update_time DESC, br.borrow_record_id DESC
+    </select>
+
+    <update id="updateRenewApproval">
+        UPDATE borrow_record
+        SET return_date = #{returnDate},
+            renew_apply_days = NULL,
+            renew_apply_status = NULL,
+            renew_count = #{renewCount},
+            update_time = #{updateTime}
+        WHERE borrow_record_id = #{recordId}
+    </update>
+
+    <update id="updateRenewRejection">
+        UPDATE borrow_record
+        SET renew_apply_days = NULL,
+            renew_apply_status = NULL,
+            update_time = #{updateTime}
+        WHERE borrow_record_id = #{recordId}
+    </update>
+
+</mapper>

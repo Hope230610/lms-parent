@@ -1,0 +1,467 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< com.lms:book-service >------------------------
+[INFO] Building Book Service 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.4.0:run (default-cli) > test-compile @ book-service >>>
+[INFO] 
+[INFO] --- resources:3.3.0:resources (default-resources) @ book-service ---
+[INFO] Copying 9 resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ book-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.0:testResources (default-testResources) @ book-service ---
+[INFO] skip non existing resourceDirectory C:\workspace\code\lms-vue-user\lms-parent\book-service\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ book-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] <<< spring-boot:3.4.0:run (default-cli) < test-compile @ book-service <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:3.4.0:run (default-cli) @ book-service ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.0)
+
+2026-04-07T16:22:07.293+08:00  INFO [requestId:] 21196 --- [book-service] [           main] com.lms.book.BookApplication             : Starting BookApplication using Java 17.0.7 with PID 21196 (C:\workspace\code\lms-vue-user\lms-parent\book-service\target\classes started by 22952 in C:\workspace\code\lms-vue-user\lms-parent\book-service)
+2026-04-07T16:22:07.376+08:00 DEBUG [requestId:] 21196 --- [book-service] [           main] com.lms.book.BookApplication             : Running with Spring Boot v3.4.0, Spring v6.2.0
+2026-04-07T16:22:07.380+08:00  INFO [requestId:] 21196 --- [book-service] [           main] com.lms.book.BookApplication             : No active profile set, falling back to 1 default profile: "default"
+2026-04-07T16:22:10.760+08:00  INFO [requestId:] 21196 --- [book-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-04-07T16:22:10.767+08:00  INFO [requestId:] 21196 --- [book-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-04-07T16:22:10.844+08:00  INFO [requestId:] 21196 --- [book-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 33 ms. Found 0 Redis repository interfaces.
+2026-04-07T16:22:11.684+08:00  INFO [requestId:] 21196 --- [book-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=92e4663d-3c0d-3779-8df9-de79d9bc1018
+2026-04-07T16:22:12.903+08:00  INFO [requestId:] 21196 --- [book-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8083 (http)
+2026-04-07T16:22:12.943+08:00  INFO [requestId:] 21196 --- [book-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-07T16:22:12.944+08:00  INFO [requestId:] 21196 --- [book-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.33]
+2026-04-07T16:22:13.181+08:00  INFO [requestId:] 21196 --- [book-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-07T16:22:13.207+08:00  INFO [requestId:] 21196 --- [book-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 5568 ms
+2026-04-07T16:22:14.301+08:00 DEBUG [requestId:] 21196 --- [book-service] [           main] c.l.b.security.JwtAuthenticationFilter   : Filter 'jwtAuthenticationFilter' configured for use
+Logging initialized using 'class org.apache.ibatis.logging.stdout.StdOutImpl' adapter.
+Get /192.168.150.1 network interface 
+Get network interface info: name:eth3 (VMware Virtual Ethernet Adapter for VMnet8)
+Initialization Sequence datacenterId:0 workerId:31
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.7 
+2026-04-07T16:22:16.751+08:00  WARN [requestId:] 21196 --- [book-service] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: a3b051f0-673a-436f-9102-5824310ebdab
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-04-07T16:22:16.787+08:00  INFO [requestId:] 21196 --- [book-service] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-04-07T16:22:17.560+08:00  INFO [requestId:] 21196 --- [book-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+
+
+,------.                           ,--.  ,--.         ,--.                         
+|  .--. '  ,--,--.  ,---.   ,---.  |  '--'  |  ,---.  |  |  ,---.   ,---.  ,--.--. 
+|  '--' | ' ,-.  | | .-. | | .-. : |  .--.  | | .-. : |  | | .-. | | .-. : |  .--' 
+|  | --'  \ '-'  | ' '-' ' \   --. |  |  |  | \   --. |  | | '-' ' \   --. |  |    
+`--'       `--`--' .`-  /   `----' `--'  `--'  `----' `--' |  |-'   `----' `--'    
+                   `---'                                   `--'                        is intercepting.
+
+2026-04-07T16:22:19.315+08:00  INFO [requestId:] 21196 --- [book-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8083 (http) with context path '/'
+2026-04-07T16:22:19.717+08:00  INFO [requestId:] 21196 --- [book-service] [           main] com.lms.book.BookApplication             : Started BookApplication in 14.211 seconds (process running for 17.661)
+2026-04-07T16:40:56.636+08:00  INFO [requestId:] 21196 --- [book-service] [nio-8083-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-07T16:40:56.639+08:00  INFO [requestId:] 21196 --- [book-service] [nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-07T16:40:56.656+08:00  INFO [requestId:] 21196 --- [book-service] [nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 16 ms
+2026-04-07T16:40:57.539+08:00  INFO [requestId:21d2d004-3e5c-40a1-8bbd-517cb8b8a8db] 21196 --- [book-service] [nio-8083-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-04-07T16:40:57.763+08:00  INFO [requestId:21d2d004-3e5c-40a1-8bbd-517cb8b8a8db] 21196 --- [book-service] [nio-8083-exec-1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6146280c
+2026-04-07T16:40:57.768+08:00  INFO [requestId:21d2d004-3e5c-40a1-8bbd-517cb8b8a8db] 21196 --- [book-service] [nio-8083-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@196ec17a]
+JDBC Connection [HikariProxyConnection@1240737631 wrapping com.mysql.cj.jdbc.ConnectionImpl@6146280c] will be managed by Spring
+==>  Preparing: SELECT * FROM inventory_command_record WHERE operation_id = ? LIMIT 1
+==> Parameters: borrow-reserve-7f7ee936-d5d7-44d1-9798-15086687ea9b(String)
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@196ec17a]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@196ec17a]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@196ec17a]
+2026-04-07T16:40:58.136+08:00 ERROR [requestId:21d2d004-3e5c-40a1-8bbd-517cb8b8a8db] 21196 --- [book-service] [nio-8083-exec-1] c.l.c.exception.GlobalExceptionHandler   : Internal server error
+
+org.springframework.jdbc.BadSqlGrammarException: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: Table 'lms.inventory_command_record' doesn't exist
+### The error may exist in file [C:\workspace\code\lms-vue-user\lms-parent\book-service\target\classes\mapper\InventoryCommandRecordMapper.xml]
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT *         FROM inventory_command_record         WHERE operation_id = ?         LIMIT 1
+### Cause: java.sql.SQLSyntaxErrorException: Table 'lms.inventory_command_record' doesn't exist
+; bad SQL grammar []
+	at org.springframework.jdbc.support.SQLErrorCodeSQLExceptionTranslator.doTranslate(SQLErrorCodeSQLExceptionTranslator.java:246) ~[spring-jdbc-6.2.0.jar:6.2.0]
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:107) ~[spring-jdbc-6.2.0.jar:6.2.0]
+	at org.mybatis.spring.MyBatisExceptionTranslator.translateExceptionIfPossible(MyBatisExceptionTranslator.java:92) ~[mybatis-spring-3.0.3.jar:3.0.3]
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:439) ~[mybatis-spring-3.0.3.jar:3.0.3]
+	at jdk.proxy2/jdk.proxy2.$Proxy118.selectOne(Unknown Source) ~[na:na]
+	at org.mybatis.spring.SqlSessionTemplate.selectOne(SqlSessionTemplate.java:160) ~[mybatis-spring-3.0.3.jar:3.0.3]
+	at com.baomidou.mybatisplus.core.override.MybatisMapperMethod.execute(MybatisMapperMethod.java:87) ~[mybatis-plus-core-3.5.7.jar:3.5.7]
+	at com.baomidou.mybatisplus.core.override.MybatisMapperProxy$PlainMethodInvoker.invoke(MybatisMapperProxy.java:152) ~[mybatis-plus-core-3.5.7.jar:3.5.7]
+	at com.baomidou.mybatisplus.core.override.MybatisMapperProxy.invoke(MybatisMapperProxy.java:89) ~[mybatis-plus-core-3.5.7.jar:3.5.7]
+	at jdk.proxy2/jdk.proxy2.$Proxy130.selectByOperationId(Unknown Source) ~[na:na]
+	at com.lms.book.service.impl.BorrowInventoryServiceImpl.executeCommand(BorrowInventoryServiceImpl.java:224) ~[classes/:na]
+	at com.lms.book.service.impl.BorrowInventoryServiceImpl.reserveAvailableCopy(BorrowInventoryServiceImpl.java:61) ~[classes/:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359) ~[spring-aop-6.2.0.jar:6.2.0]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.2.0.jar:6.2.0]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.2.0.jar:6.2.0]
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:380) ~[spring-tx-6.2.0.jar:6.2.0]
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119) ~[spring-tx-6.2.0.jar:6.2.0]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.0.jar:6.2.0]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:727) ~[spring-aop-6.2.0.jar:6.2.0]
+	at com.lms.book.service.impl.BorrowInventoryServiceImpl$$SpringCGLIB$$0.reserveAvailableCopy(<generated>) ~[classes/:na]
+	at com.lms.book.controller.InternalBorrowInventoryController.reserve(InternalBorrowInventoryController.java:30) ~[classes/:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:359) ~[spring-aop-6.2.0.jar:6.2.0]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.2.0.jar:6.2.0]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.2.0.jar:6.2.0]
+	at org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor.proceed(AuthorizationManagerBeforeMethodInterceptor.java:268) ~[spring-security-core-6.4.1.jar:6.4.1]
+	at org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor.attemptAuthorization(AuthorizationManagerBeforeMethodInterceptor.java:263) ~[spring-security-core-6.4.1.jar:6.4.1]
+	at org.springframework.security.authorization.method.AuthorizationManagerBeforeMethodInterceptor.invoke(AuthorizationManagerBeforeMethodInterceptor.java:196) ~[spring-security-core-6.4.1.jar:6.4.1]
+	at org.springframework.security.config.annotation.method.configuration.DeferringMethodInterceptor.invoke(DeferringMethodInterceptor.java:44) ~[spring-security-config-6.4.1.jar:6.4.1]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.0.jar:6.2.0]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:727) ~[spring-aop-6.2.0.jar:6.2.0]
+	at com.lms.book.controller.InternalBorrowInventoryController$$SpringCGLIB$$0.reserve(<generated>) ~[classes/:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255) ~[spring-web-6.2.0.jar:6.2.0]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188) ~[spring-web-6.2.0.jar:6.2.0]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118) ~[spring-webmvc-6.2.0.jar:6.2.0]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:986) ~[spring-webmvc-6.2.0.jar:6.2.0]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:891) ~[spring-webmvc-6.2.0.jar:6.2.0]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.2.0.jar:6.2.0]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1088) ~[spring-webmvc-6.2.0.jar:6.2.0]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:978) ~[spring-webmvc-6.2.0.jar:6.2.0]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014) ~[spring-webmvc-6.2.0.jar:6.2.0]
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914) ~[spring-webmvc-6.2.0.jar:6.2.0]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590) ~[tomcat-embed-core-10.1.33.jar:6.0]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.2.0.jar:6.2.0]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.33.jar:6.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51) ~[tomcat-embed-websocket-10.1.33.jar:10.1.33]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110) ~[spring-web-6.2.0.jar:6.2.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108) ~[spring-web-6.2.0.jar:6.2.0]
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$FilterObservation$SimpleFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:479) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:340) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator.lambda$wrapSecured$0(ObservationFilterChainDecorator.java:82) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:128) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at com.lms.common.security.InternalRequestAuthenticationFilter.doFilterInternal(InternalRequestAuthenticationFilter.java:65) ~[lms-common-1.0.0.jar:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.0.jar:6.2.0]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at com.lms.book.security.JwtAuthenticationFilter.doFilterInternal(JwtAuthenticationFilter.java:49) ~[classes/:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.0.jar:6.2.0]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.0.jar:6.2.0]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.0.jar:6.2.0]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:227) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.0.jar:6.2.0]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:240) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$0(ObservationFilterChainDecorator.java:323) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:224) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:137) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191) ~[spring-security-web-6.4.1.jar:6.4.1]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.2.0.jar:6.2.0]
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:243) ~[spring-webmvc-6.2.0.jar:6.2.0]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.2.0.jar:6.2.0]
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-6.2.0.jar:6.2.0]
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:238) ~[spring-security-config-6.4.1.jar:6.4.1]
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:362) ~[spring-web-6.2.0.jar:6.2.0]
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:278) ~[spring-web-6.2.0.jar:6.2.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.2.0.jar:6.2.0]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.0.jar:6.2.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.2.0.jar:6.2.0]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.0.jar:6.2.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:114) ~[spring-web-6.2.0.jar:6.2.0]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.0.jar:6.2.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.2.0.jar:6.2.0]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.0.jar:6.2.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at com.lms.common.trace.RequestTracingFilter.doFilterInternal(RequestTracingFilter.java:24) ~[lms-common-1.0.0.jar:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.0.jar:6.2.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63) ~[tomcat-embed-core-10.1.33.jar:10.1.33]
+	at java.base/java.lang.Thread.run(Thread.java:833) ~[na:na]
+Caused by: java.sql.SQLSyntaxErrorException: Table 'lms.inventory_command_record' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121) ~[mysql-connector-j-8.0.33.jar:8.0.33]
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122) ~[mysql-connector-j-8.0.33.jar:8.0.33]
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:916) ~[mysql-connector-j-8.0.33.jar:8.0.33]
+	at com.mysql.cj.jdbc.ClientPreparedStatement.execute(ClientPreparedStatement.java:354) ~[mysql-connector-j-8.0.33.jar:8.0.33]
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.execute(ProxyPreparedStatement.java:44) ~[HikariCP-5.1.0.jar:na]
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.execute(HikariProxyPreparedStatement.java) ~[HikariCP-5.1.0.jar:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568) ~[na:na]
+	at org.apache.ibatis.logging.jdbc.PreparedStatementLogger.invoke(PreparedStatementLogger.java:58) ~[mybatis-3.5.16.jar:3.5.16]
+	at jdk.proxy3/jdk.proxy3.$Proxy168.execute(Unknown Source) ~[na:na]
+	at org.apache.ibatis.executor.statement.PreparedStatementHandler.query(PreparedStatementHandler.java:65) ~[mybatis-3.5.16.jar:3.5.16]
+	at org.apache.ibatis.executor.statement.RoutingStatementHandler.query(RoutingStatementHandler.java:80) ~[mybatis-3.5.16.jar:3.5.16]
+	at org.apache.ibatis.executor.SimpleExecutor.doQuery(SimpleExecutor.java:65) ~[mybatis-3.5.16.jar:3.5.16]
+	at org.apache.ibatis.executor.BaseExecutor.queryFromDatabase(BaseExecutor.java:336) ~[mybatis-3.5.16.jar:3.5.16]
+	at org.apache.ibatis.executor.BaseExecutor.query(BaseExecutor.java:158) ~[mybatis-3.5.16.jar:3.5.16]
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:110) ~[mybatis-3.5.16.jar:3.5.16]
+	at com.github.pagehelper.PageInterceptor.intercept(PageInterceptor.java:170) ~[pagehelper-6.1.1.jar:na]
+	at org.apache.ibatis.plugin.Plugin.invoke(Plugin.java:59) ~[mybatis-3.5.16.jar:3.5.16]
+	at jdk.proxy2/jdk.proxy2.$Proxy166.query(Unknown Source) ~[na:na]
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:154) ~[mybatis-3.5.16.jar:3.5.16]
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:147) ~[mybatis-3.5.16.jar:3.5.16]
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:142) ~[mybatis-3.5.16.jar:3.5.16]
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectOne(DefaultSqlSession.java:75) ~[mybatis-3.5.16.jar:3.5.16]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568) ~[na:na]
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:425) ~[mybatis-spring-3.0.3.jar:3.0.3]
+	... 176 common frames omitted
+
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@76edebf3]
+JDBC Connection [HikariProxyConnection@936436168 wrapping com.mysql.cj.jdbc.ConnectionImpl@1f06239e] will be managed by Spring
+==>  Preparing: SELECT * FROM inventory_command_record WHERE operation_id = ? LIMIT 1
+==> Parameters: borrow-reserve-9570df4f-e867-49f3-8eb3-c09f9d53f803(String)
+<==      Total: 0
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@76edebf3]
+2026-04-07T17:21:49.075+08:00  INFO [requestId:569facff-5b78-4f5b-b24c-4f310c046756] 21196 --- [book-service] [nio-8083-exec-2] c.l.b.s.impl.BorrowInventoryServiceImpl  : Processing inventory command, operationId=borrow-reserve-9570df4f-e867-49f3-8eb3-c09f9d53f803, referenceOperationId=null, commandType=RESERVE, bookId=1, copyId=null
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@76edebf3] from current transaction
+==>  Preparing: INSERT INTO inventory_command_record ( operation_id, reference_operation_id, command_type, source_service, initiator_type, initiator_id, book_id, copy_id, reason, occurred_at, status, previous_status, current_status, stock, error_message, create_time, update_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+==> Parameters: borrow-reserve-9570df4f-e867-49f3-8eb3-c09f9d53f803(String), null, RESERVE(String), borrow-service(String), USER(String), 13(Long), 1(Long), null, BORROW_APPLY_RESERVE(String), 2026-04-07T17:21:48.976553800(LocalDateTime), PROCESSING(String), null, null, null, null, 2026-04-07T17:21:49.074066(LocalDateTime), 2026-04-07T17:21:49.074066(LocalDateTime)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@76edebf3]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@76edebf3] from current transaction
+==>  Preparing: SELECT book.book_id, book.title, book.author, book.isbn, book.category_id, category.category_name AS joined_category_name, book.publisher, book.publication_date, book.stock, book.description, book.quantity, book.cover, book.create_time, book.update_time, book.deleted FROM book LEFT JOIN category ON book.category_id = category.category_id WHERE book.book_id = ? AND (book.deleted = 0 OR book.deleted IS NULL)
+==> Parameters: 1(Long)
+<==    Columns: book_id, title, author, isbn, category_id, joined_category_name, publisher, publication_date, stock, description, quantity, cover, create_time, update_time, deleted
+<==        Row: 1, 假如给我三天光明, test, test, 1, 工学, , null, 11, <<BLOB>>, 0, , 2026-02-22 17:17:04, 2026-02-22 17:17:18, 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@76edebf3]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@76edebf3] from current transaction
+==>  Preparing: SELECT * FROM book_copy WHERE book_id = ? AND status = ? ORDER BY copy_id ASC LIMIT 1
+==> Parameters: 1(Long), AVAILABLE(String)
+<==    Columns: copy_id, book_id, status, create_time, update_time
+<==        Row: 1, 1, AVAILABLE, 2026-02-22 17:17:04, 2026-02-22 19:17:19
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@76edebf3]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@76edebf3] from current transaction
+==>  Preparing: UPDATE book_copy SET status = ?, update_time = NOW() WHERE copy_id = ? AND status = ?
+==> Parameters: RESERVED(String), 1(Long), AVAILABLE(String)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@76edebf3]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@76edebf3] from current transaction
+==>  Preparing: UPDATE book SET stock = stock + ?, update_time = NOW() WHERE book_id = ? AND (deleted = 0 OR deleted IS NULL) AND stock + ? >= 0
+==> Parameters: -1(Integer), 1(Long), -1(Integer)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@76edebf3]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@76edebf3] from current transaction
+==>  Preparing: SELECT book.book_id, book.title, book.author, book.isbn, book.category_id, category.category_name AS joined_category_name, book.publisher, book.publication_date, book.stock, book.description, book.quantity, book.cover, book.create_time, book.update_time, book.deleted FROM book LEFT JOIN category ON book.category_id = category.category_id WHERE book.book_id = ? AND (book.deleted = 0 OR book.deleted IS NULL)
+==> Parameters: 1(Long)
+<==    Columns: book_id, title, author, isbn, category_id, joined_category_name, publisher, publication_date, stock, description, quantity, cover, create_time, update_time, deleted
+<==        Row: 1, 假如给我三天光明, test, test, 1, 工学, , null, 10, <<BLOB>>, 0, , 2026-02-22 17:17:04, 2026-04-07 17:21:49, 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@76edebf3]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@76edebf3] from current transaction
+==>  Preparing: UPDATE inventory_command_record SET copy_id = ?, status = ?, previous_status = ?, current_status = ?, stock = ?, error_message = ?, update_time = ? WHERE operation_id = ?
+==> Parameters: 1(Long), COMPLETED(String), AVAILABLE(String), RESERVED(String), 10(Integer), null, 2026-04-07T17:21:49.153347800(LocalDateTime), borrow-reserve-9570df4f-e867-49f3-8eb3-c09f9d53f803(String)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@76edebf3]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@76edebf3]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@76edebf3]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@76edebf3]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@43b198c2] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@247711362 wrapping com.mysql.cj.jdbc.ConnectionImpl@1f06239e] will not be managed by Spring
+==>  Preparing: SELECT book.book_id, book.title, book.author, book.isbn, book.category_id, category.category_name AS joined_category_name, book.publisher, book.publication_date, book.stock, book.description, book.quantity, book.cover, book.create_time, book.update_time, book.deleted FROM book LEFT JOIN category ON book.category_id = category.category_id WHERE (book.deleted = 0 OR book.deleted IS NULL) ORDER BY book.create_time DESC
+==> Parameters: 
+<==    Columns: book_id, title, author, isbn, category_id, joined_category_name, publisher, publication_date, stock, description, quantity, cover, create_time, update_time, deleted
+<==        Row: 1, 假如给我三天光明, test, test, 1, 工学, , null, 10, <<BLOB>>, 0, , 2026-02-22 17:17:04, 2026-04-07 17:21:49, 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@43b198c2]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@18a6c131] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1840024343 wrapping com.mysql.cj.jdbc.ConnectionImpl@1f06239e] will not be managed by Spring
+==>  Preparing: SELECT COUNT(1) FROM book_copy WHERE book_id = ?
+==> Parameters: 1(Long)
+<==    Columns: COUNT(1)
+<==        Row: 11
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@18a6c131]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@a287753] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@748926348 wrapping com.mysql.cj.jdbc.ConnectionImpl@1f06239e] will not be managed by Spring
+==>  Preparing: SELECT COUNT(1) FROM book_copy WHERE book_id = ? AND status = ?
+==> Parameters: 1(Long), AVAILABLE(String)
+<==    Columns: COUNT(1)
+<==        Row: 4
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@a287753]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7578668b] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1677734121 wrapping com.mysql.cj.jdbc.ConnectionImpl@1f06239e] will not be managed by Spring
+==>  Preparing: SELECT COUNT(1) FROM book_copy WHERE book_id = ? AND status = ?
+==> Parameters: 1(Long), BORROWED(String)
+<==    Columns: COUNT(1)
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7578668b]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4a000cef] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1821100696 wrapping com.mysql.cj.jdbc.ConnectionImpl@1f06239e] will not be managed by Spring
+==>  Preparing: SELECT category_id,category_name,parent_id,level,path,create_time,update_time FROM category
+==> Parameters: 
+<==    Columns: category_id, category_name, parent_id, level, path, create_time, update_time
+<==        Row: 1, 工学, null, 1, null, 2026-02-22 17:16:05, 2026-02-22 19:10:59
+<==        Row: 3, 计算机, 1, 2, null/null, 2026-02-22 19:04:51, 2026-02-22 19:04:51
+<==        Row: 4, 网络安全, 3, 3, null/null/null, 2026-02-22 19:05:00, 2026-02-22 19:05:00
+<==        Row: 5, 文学, null, 1, null, 2026-02-22 19:05:08, 2026-02-22 19:07:36
+<==        Row: 6, 汉语言文学, 5, 2, null/null, 2026-02-22 19:06:44, 2026-02-22 19:06:44
+<==        Row: 7, test, 6, 3, null/null/null, 2026-02-22 19:07:09, 2026-02-22 19:07:09
+<==      Total: 6
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4a000cef]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7e4373d9]
+JDBC Connection [HikariProxyConnection@803856981 wrapping com.mysql.cj.jdbc.ConnectionImpl@1f06239e] will be managed by Spring
+==>  Preparing: SELECT * FROM inventory_command_record WHERE operation_id = ? LIMIT 1
+==> Parameters: borrow-checkout-5ca87521-6b63-4cb0-adc2-30526559fd3d(String)
+<==      Total: 0
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7e4373d9]
+2026-04-07T17:36:13.246+08:00  INFO [requestId:89a8caab-ba1f-493b-a3e7-915c04901f79] 21196 --- [book-service] [nio-8083-exec-7] c.l.b.s.impl.BorrowInventoryServiceImpl  : Processing inventory command, operationId=borrow-checkout-5ca87521-6b63-4cb0-adc2-30526559fd3d, referenceOperationId=null, commandType=CHECKOUT, bookId=1, copyId=1
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7e4373d9] from current transaction
+==>  Preparing: INSERT INTO inventory_command_record ( operation_id, reference_operation_id, command_type, source_service, initiator_type, initiator_id, book_id, copy_id, reason, occurred_at, status, previous_status, current_status, stock, error_message, create_time, update_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+==> Parameters: borrow-checkout-5ca87521-6b63-4cb0-adc2-30526559fd3d(String), null, CHECKOUT(String), borrow-service(String), ADMIN(String), 14(Long), 1(Long), 1(Long), BORROW_APPROVE(String), 2026-04-07T17:36:13.107266900(LocalDateTime), PROCESSING(String), null, null, null, null, 2026-04-07T17:36:13.246611100(LocalDateTime), 2026-04-07T17:36:13.246611100(LocalDateTime)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7e4373d9]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7e4373d9] from current transaction
+==>  Preparing: SELECT book.book_id, book.title, book.author, book.isbn, book.category_id, category.category_name AS joined_category_name, book.publisher, book.publication_date, book.stock, book.description, book.quantity, book.cover, book.create_time, book.update_time, book.deleted FROM book LEFT JOIN category ON book.category_id = category.category_id WHERE book.book_id = ? AND (book.deleted = 0 OR book.deleted IS NULL)
+==> Parameters: 1(Long)
+<==    Columns: book_id, title, author, isbn, category_id, joined_category_name, publisher, publication_date, stock, description, quantity, cover, create_time, update_time, deleted
+<==        Row: 1, 假如给我三天光明, test, test, 1, 工学, , null, 10, <<BLOB>>, 0, , 2026-02-22 17:17:04, 2026-04-07 17:21:49, 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7e4373d9]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7e4373d9] from current transaction
+==>  Preparing: SELECT * FROM book_copy WHERE copy_id = ?
+==> Parameters: 1(Long)
+<==    Columns: copy_id, book_id, status, create_time, update_time
+<==        Row: 1, 1, RESERVED, 2026-02-22 17:17:04, 2026-04-07 17:21:49
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7e4373d9]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7e4373d9] from current transaction
+==>  Preparing: UPDATE book_copy SET status = ?, update_time = NOW() WHERE copy_id = ? AND status = ?
+==> Parameters: BORROWED(String), 1(Long), RESERVED(String)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7e4373d9]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7e4373d9] from current transaction
+==>  Preparing: INSERT INTO inventory_log (book_id, type, quantity, reason, operator_id, create_time) VALUES (?, ?, ?, ?, ?, ?)
+==> Parameters: 1(Long), 2(Integer), 1(Integer), BORROW_APPROVE(String), 14(Long), 2026-04-07T17:36:13.269770700(LocalDateTime)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7e4373d9]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7e4373d9] from current transaction
+==>  Preparing: SELECT book.book_id, book.title, book.author, book.isbn, book.category_id, category.category_name AS joined_category_name, book.publisher, book.publication_date, book.stock, book.description, book.quantity, book.cover, book.create_time, book.update_time, book.deleted FROM book LEFT JOIN category ON book.category_id = category.category_id WHERE book.book_id = ? AND (book.deleted = 0 OR book.deleted IS NULL)
+==> Parameters: 1(Long)
+<==    Columns: book_id, title, author, isbn, category_id, joined_category_name, publisher, publication_date, stock, description, quantity, cover, create_time, update_time, deleted
+<==        Row: 1, 假如给我三天光明, test, test, 1, 工学, , null, 10, <<BLOB>>, 0, , 2026-02-22 17:17:04, 2026-04-07 17:21:49, 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7e4373d9]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7e4373d9] from current transaction
+==>  Preparing: UPDATE inventory_command_record SET copy_id = ?, status = ?, previous_status = ?, current_status = ?, stock = ?, error_message = ?, update_time = ? WHERE operation_id = ?
+==> Parameters: 1(Long), COMPLETED(String), RESERVED(String), BORROWED(String), 10(Integer), null, 2026-04-07T17:36:13.302903300(LocalDateTime), borrow-checkout-5ca87521-6b63-4cb0-adc2-30526559fd3d(String)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7e4373d9]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7e4373d9]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7e4373d9]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7e4373d9]

@@ -1,0 +1,163 @@
+server:
+  port: ${GATEWAY_PORT:8090}
+
+spring:
+  application:
+    name: gateway-service
+
+  cloud:
+    gateway:
+      # Global CORS configuration
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOriginPatterns:
+              - ${CORS_ALLOWED_ORIGIN_PATTERN:*}
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: false
+            maxAge: 3600
+
+      # Route definitions
+      routes:
+        # Stage 2: only cut over the user-domain endpoints that are already
+        # compatible with legacy tokens and the shared monolith data model.
+        - id: cutover-account-reset-password
+          uri: ${AUTH_SERVICE_URL:http://localhost:8081}
+          predicates:
+            - Path=/account/reset-password
+          filters:
+            - StripPrefix=0
+
+        - id: cutover-user-profile
+          uri: ${USER_SERVICE_URL:http://localhost:8082}
+          predicates:
+            - Path=/user/profile,/updateInform,/account/admin/user-list,/admin/modifyStatus,/admin/deleteUser/**
+          filters:
+            - StripPrefix=0
+
+        # Stage 3: cut over the book domain that already keeps the legacy
+        # frontend contract and legacy token compatibility.
+        - id: cutover-book-domain
+          uri: ${BOOK_SERVICE_URL:http://localhost:8083}
+          predicates:
+            - Path=/books/**,/inventory/**
+          filters:
+            - StripPrefix=0
+
+        # Stage 0: keep the current frontend contract on the legacy monolith.
+        # Only includes paths NOT handled by any cutover or microservice route.
+        - id: legacy-frontend-auth-user
+          uri: ${LEGACY_MONOLITH_URL:http://localhost:8080}
+          predicates:
+            - Path=/updateInform,/resetPassword
+          filters:
+            - StripPrefix=0
+
+        - id: legacy-frontend-library
+          uri: ${LEGACY_MONOLITH_URL:http://localhost:8080}
+          predicates:
+            - Path=/comments/**
+          filters:
+            - StripPrefix=0
+
+        - id: legacy-frontend-collaboration
+          uri: ${LEGACY_MONOLITH_URL:http://localhost:8080}
+          predicates:
+            - Path=/chat/**,/messages/**,/notifications/**,/stats/**,/purchase/**
+          filters:
+            - StripPrefix=0
+
+        # Auth service
+        - id: auth-service
+          uri: ${AUTH_SERVICE_URL:http://localhost:8081}
+          predicates:
+            - Path=/account/**
+          filters:
+            - StripPrefix=0
+
+        # User service
+        - id: user-service
+          uri: ${USER_SERVICE_URL:http://localhost:8082}
+          predicates:
+            - Path=/admin/**,/user/**
+          filters:
+            - StripPrefix=0
+
+        # Book service
+        - id: book-service
+          uri: ${BOOK_SERVICE_URL:http://localhost:8083}
+          predicates:
+            - Path=/books/**,/categories/**
+          filters:
+            - StripPrefix=0
+
+        # Stage 4: the borrow domain now defaults to borrow-service while
+        # categories/comments still stay on the legacy monolith.
+        - id: borrow-service
+          uri: ${BORROW_SERVICE_URL:http://localhost:8084}
+          predicates:
+            - Path=/borrow/**,/reserve/**,/fines/**
+          filters:
+            - StripPrefix=0
+
+  # Redis configuration (for token blacklist)
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: 1
+
+# JWT configuration
+jwt:
+  secret: ${JWT_SECRET}
+  # Public paths that don't require authentication
+  public-paths:
+    - /account/login
+    - /account/register
+    - /account/logout
+    - /account/verify-email
+    - /account/forgot-password
+    - /account/reset-password
+    - /actuator/health
+    - /actuator/health/**
+    - /actuator/info
+    - /doc.html
+    - /swagger-ui/**
+    - /v3/api-docs/**
+  # Legacy monolith still validates these paths with its own JWT/session model.
+  bypass-paths:
+    - /account/**
+    - /admin/**
+    - /user/**
+    - /updateInform
+    - /resetPassword
+    - /books/**
+    - /categories/**
+    - /borrow/**
+    - /reserve/**
+    - /fines/**
+    - /inventory/**
+    - /comments/**
+    - /chat/**
+    - /messages/**
+    - /notifications/**
+    - /stats/**
+    - /purchase/**
+
+# Logging
+logging:
+  level:
+    com.lms.gateway: debug
+    org.springframework.cloud.gateway: debug
+
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health,info

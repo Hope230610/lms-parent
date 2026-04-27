@@ -1,0 +1,6 @@
+com\lms\user\controller\UserControllerSecurityTest.class
+com\lms\user\controller\UserControllerSecurityTest$TestApplication.class
+com\lms\user\controller\InternalUserControllerTest$TestApplication.class
+com\lms\user\controller\InternalUserControllerTest.class
+com\lms\user\controller\UserControllerSecurityTest$MethodSecurityConfig.class
+com\lms\user\controller\InternalUserControllerTest$MethodSecurityConfig.class
